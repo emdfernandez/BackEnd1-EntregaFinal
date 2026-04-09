@@ -19,7 +19,6 @@ router.get("/", async (req, res) => {
 
     res.json(result);
 });
-
 // GET /:pid
 router.get("/:pid", async (req, res) => {
     const id = parseInt(req.params.pid);

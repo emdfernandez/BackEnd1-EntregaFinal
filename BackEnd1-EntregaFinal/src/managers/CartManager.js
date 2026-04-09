@@ -1,15 +1,16 @@
 import Cart from "../models/Cart.js";
 
 export default class CartManager {
+   
+    constructor() {}
 
     async getCarts() {
         return await Cart.find();
     }
 
-    async getCartById(id) {
-        return await Cart.findById(id).populate("products.product");
-    }
-
+async getCartById(id) {
+    return await Cart.findById(id).populate("products.product");
+}
     async createCart() {
         return await Cart.create({ products: [] });
     }

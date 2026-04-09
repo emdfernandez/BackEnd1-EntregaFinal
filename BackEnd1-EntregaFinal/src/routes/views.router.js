@@ -14,8 +14,17 @@ router.get("/products", async (req, res) => {
 });
 
 router.get("/realtimeproducts", async (req, res) => {
-    const products = await productManager.getProducts();
-    res.render("realTimeProducts", { products });
+
+    const result = await productManager.getProducts({});
+
+    res.render("realTimeProducts", { products: result.payload });
+});
+
+router.get("/products/:pid", async (req, res) => {
+
+    const product = await productManager.getProductById(req.params.pid);
+
+    res.render("productDetail", { product });
 });
 
 router.get("/carts/:cid", async (req, res) => {

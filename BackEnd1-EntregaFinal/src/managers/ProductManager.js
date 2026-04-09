@@ -2,6 +2,8 @@ import Product from "../models/Product.js";
 
 export default class ProductManager {
 
+    constructor() {}
+    
     async getProducts({ limit = 10, page = 1, sort, query }) {
 
         const filter = {};
